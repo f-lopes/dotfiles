@@ -14,6 +14,7 @@ chezmoi = "latest"
 #   op (1password-cli) — Homebrew cask, requires macOS code-signing trust & Touch ID
 #   vagrant — Homebrew cask, stable Ruby version (not experimental vagrant-go)
 #   docker, docker-compose — OrbStack symlinks to /usr/local/bin on macOS
+#   jdtls — Homebrew formula in dev-env (Eclipse JDT Language Server)
 
 "aqua:junegunn/fzf" = "latest"
 "aqua:sharkdp/fd" = "latest"
@@ -38,6 +39,8 @@ cmake = "latest"                                  # Build system generator
 "aqua:infracost/infracost" = "latest"             # Terraform cost estimates
 "npm:@jetbrains/junie-cli" = { version = "latest", allow_low_downloads = true }  # Junie CLI
 "npm:@openai/codex" = "latest"                    # Codex CLI
+"npm:typescript" = "6"                            # TypeScript 6 (tsserver.js required by typescript-language-server; TS 7 dropped it)
+"npm:typescript-language-server" = { version = "latest", depends = ["npm:typescript"], postinstall = 'ln -sfn "$(dirname "$MISE_TOOL_INSTALL_PATH")/../npm-typescript/6/node_modules/typescript" "$MISE_TOOL_INSTALL_PATH/node_modules/typescript"' }  # TypeScript/JavaScript LSP
 "github:tomasz-tomczyk/crit" = "0.23.3"           # crit; a bump re-runs run_onchange_after_40-crit-agents
 
 [settings]
