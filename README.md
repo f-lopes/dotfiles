@@ -55,6 +55,24 @@ chezmoi re-runs the script when the crit pin in the mise config changes, or
 when Claude Code first appears on PATH. To upgrade crit, bump its version in
 `home/dot_config/mise/config.toml` and run `chezmoi apply`.
 
+## Coding agents: shared skills
+
+`~/.agents/skills/` is the single place for user-level skills: Codex, Junie
+and the `skills` CLI read and write it. Claude Code reads only
+`~/.claude/skills/<name>/`, so `run_after_45-claude-agent-skills.sh` links
+each skill there on every `chezmoi apply`:
+
+- A missing entry becomes a relative symlink to `~/.agents/skills/<name>`.
+- A real directory identical to the `~/.agents` copy is replaced by the link;
+  one that differs is left alone with a warning.
+- Links to skills that were removed from `~/.agents/skills` are deleted.
+- `crit`, `crit-cli` and `crit-story` are skipped: Claude Code gets them from
+  the `crit@crit` plugin.
+
+Claude Code's own entries (`synced/`, `.trash/`) stay in `~/.claude/skills`
+and never reach the shared folder. After installing a skill with
+`npx skills`, run `chezmoi apply` to link it.
+
 ## Coding agents: instructions and secrets
 
 `home/dot_agents/AGENTS.md` renders to `~/.agents/AGENTS.md`, the global
