@@ -19,8 +19,8 @@ Configure a different source with `CHEZMOI_DOTFILES_REPO`.
 ## Mise: global and project tools
 
 `home/dot_config/mise/config.toml` becomes `~/.config/mise/config.toml` and is
-the source of truth for global CLI tools: Java (Corretto 17, 21 and 25, with
-17 as the default), Maven, Go, Node, Terraform, CMake, Starship, the common
+the source of truth for global CLI tools: Java (Corretto 25, 21 and 17, with
+25 as the default), Maven, Go, Node, Terraform, CMake, Starship, the common
 CLI utilities, the Kubernetes tools (kubectl, Helm, k9s, kind, Skaffold), Trivy,
 Infracost, TypeScript 6 and `typescript-language-server`, the Junie and Codex CLIs,
 and [crit](https://github.com/tomasz-tomczyk/crit)
